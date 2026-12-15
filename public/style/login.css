@@ -1,0 +1,230 @@
+/* ========================================
+   EVORIN - LOGIN PAGE
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    background:
+        radial-gradient(circle at 25% 20%, rgba(255,255,255,0.07), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(180,180,180,0.07), transparent 35%),
+        #050505;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+/* AUTH CONTAINER */
+
+.auth-container {
+    width: 100%;
+    max-width: 440px;
+    padding: 55px 45px;
+    text-align: center;
+    background: rgba(18,18,18,0.92);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 14px;
+    box-shadow: 0 20px 70px rgba(0,0,0,0.65);
+    position: relative;
+    overflow: hidden;
+    animation: appear 0.8s ease both;
+}
+
+.auth-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #fff,
+        transparent
+    );
+}
+
+/* ENTRANCE ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* BRAND */
+
+.auth-container h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 500;
+    letter-spacing: 10px;
+    margin-bottom: 8px;
+}
+
+.auth-container > p:first-of-type {
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 40px;
+}
+
+/* FORM */
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#loginForm input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid #383838;
+    border-radius: 6px;
+    outline: none;
+    background: #101010;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#loginForm input::placeholder {
+    color: #777;
+}
+
+#loginForm input:focus {
+    border-color: #ddd;
+    box-shadow: 0 0 12px rgba(255,255,255,0.08);
+}
+
+/* LOGIN BUTTON */
+
+#loginForm button {
+    width: 100%;
+    height: 52px;
+    margin-top: 8px;
+    border: 1px solid #fff;
+    border-radius: 6px;
+    background: #fff;
+    color: #080808;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: background 0.35s ease, color 0.35s ease, transform 0.35s ease;
+}
+
+#loginForm button:hover {
+    background: transparent;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+#loginForm button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* MESSAGE */
+
+#message {
+    display: none;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#message:not(:empty) {
+    display: block;
+}
+
+#message.success {
+    color: #b8e6c5;
+    background: rgba(35,130,65,0.12);
+    border: 1px solid rgba(35,130,65,0.35);
+}
+
+#message.error {
+    color: #ffb4b4;
+    background: rgba(160,30,30,0.12);
+    border: 1px solid rgba(160,30,30,0.35);
+}
+
+/* ACCOUNT LINK */
+
+.auth-container p:nth-of-type(2) {
+    margin-top: 28px;
+    color: #999;
+    font-size: 12px;
+}
+
+.auth-container a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.auth-container a:hover {
+    color: #aaa;
+    text-decoration: underline;
+}
+
+.auth-container > a:last-child {
+    display: inline-block;
+    margin-top: 25px;
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    .auth-container {
+        padding: 42px 24px;
+    }
+
+    .auth-container h1 {
+        font-size: 42px;
+        letter-spacing: 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-container {
+        animation: none;
+    }
+
+    #loginForm input,
+    #loginForm button {
+        transition: none;
+    }
+}

@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+
+    <title>{{TITLE}}</title>
+
+    <meta name="description" content="{{DESCRIPTION}}">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="EVORIN">
+
+    {{CANONICAL_TAG}}
+
+    <meta property="og:type" content="product">
+    <meta property="og:site_name" content="EVORIN">
+    <meta property="og:title" content="{{TITLE}}">
+    <meta property="og:description" content="{{DESCRIPTION}}">
+    <meta property="og:locale" content="en_PK">
+
+    {{SOCIAL_URL_TAGS}}
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{TITLE}}">
+    <meta name="twitter:description" content="{{DESCRIPTION}}">
+
+    <link rel="stylesheet" href="/style/product.css">
+
+    <script type="application/ld+json">{{PRODUCT_JSON_LD}}</script>
+</head>
+
+<body>
+
+    <header class="product-navbar">
+
+        <a href="/" class="brand">
+            EVORIN
+            <span>EVOLUTION IN LIFESTYLE</span>
+        </a>
+
+        <nav>
+            <a href="/">HOME</a>
+            <a href="/#menu">COLLECTION</a>
+            <a href="/cart.html">CART</a>
+        </nav>
+
+    </header>
+
+    <main class="product-page">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span>/</span>
+            <a href="/#menu">Fragrances</a>
+            <span>/</span>
+            <span>{{PRODUCT_NAME}}</span>
+        </nav>
+
+        <section class="product-layout">
+
+            <div class="product-image-container">
+
+                <img
+                    src="{{PRODUCT_IMAGE}}"
+                    alt="{{PRODUCT_NAME}} perfume by EVORIN"
+                    class="product-image"
+                    fetchpriority="high"
+                >
+
+            </div>
+
+            <div class="product-information">
+
+                <p class="eyebrow">EVORIN EXCLUSIVE COLLECTION</p>
+
+                <h1>{{PRODUCT_NAME}}</h1>
+
+                <p class="product-description">
+                    {{PRODUCT_DESCRIPTION}}
+                </p>
+
+                <div class="product-notes">
+
+                    <h2>FRAGRANCE NOTES</h2>
+
+                    <ul>
+                        {{PRODUCT_NOTES}}
+                    </ul>
+
+                </div>
+
+                <p class="product-price">
+                    Rs. {{PRODUCT_PRICE}}
+                </p>
+
+                <p class="product-stock">
+                    {{PRODUCT_STOCK}}
+                </p>
+
+                <a
+                    class="buy-button"
+                    href="/order.html?product={{PRODUCT_SLUG}}"
+                >
+                    ORDER NOW
+                    <span aria-hidden="true">→</span>
+                </a>
+
+                <a class="back-link" href="/#menu">
+                    ← Explore more fragrances
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="product-footer">
+
+        <h2>EVORIN</h2>
+
+        <p>DEFINE YOUR PRESENCE.</p>
+
+        <p>© 2026 EVORIN. ALL RIGHTS RESERVED.</p>
+
+    </footer>
+
+</body>
+
+</html>

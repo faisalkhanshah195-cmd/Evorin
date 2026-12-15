@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+
+    <title>Place Your Order | EVORIN</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/style/order.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="/" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Home
+        </a>
+
+    </header>
+
+
+    <main class="order-container">
+
+        <!-- HEADING -->
+
+        <section class="order-heading">
+
+            <p class="eyebrow">EVORIN FRAGRANCES</p>
+
+            <h1>Place Your Order</h1>
+
+            <p>
+                A refined fragrance deserves a refined experience.
+                Complete your details below to place your order.
+            </p>
+
+        </section>
+
+
+        <section class="order-content">
+
+            <div class="product-summary">
+
+                <div class="product-image">
+                    <img id="orderImage" src="/images/crest.png" alt="Selected perfume">
+                </div>
+
+                <div class="product-information">
+
+                    <!-- Keep all your existing product information here -->
+
+                </div>
+
+                <!-- ADD CART SUMMARY HERE -->
+
+                <div id="cartOrderSummary" hidden>
+
+                    <p class="section-label">YOUR CART</p>
+
+                    <h2>Your Selected Fragrances</h2>
+
+                    <div id="cartOrderItems"></div>
+
+                    <div class="order-total">
+                        <span>Cart Total</span>
+                        <strong id="cartOrderTotal">Rs. 0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ORDER FORM -->
+
+            <div class="order-form-container">
+
+                <h2>Customer Information</h2>
+
+                <p class="form-description">
+                    Please provide your details for delivery.
+                </p>
+
+
+                <form id="orderForm">
+
+                    <!-- PRODUCT SELECTION -->
+
+                    <div class="form-group">
+
+                        <label for="productSelect">
+                            Select Your Fragrance
+                        </label>
+
+                        <select id="productSelect" name="product" required>
+
+                            <option value="">
+                                Loading fragrances...
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- CUSTOMER NAME -->
+
+                    <div class="form-group">
+
+                        <label for="customerName">
+                            Full Name
+                        </label>
+
+                        <input type="text" id="customerName" name="customerName" placeholder="Enter your full name"
+                            minlength="3" maxlength="80" autocomplete="name" required>
+
+                    </div>
+
+
+                    <!-- PHONE NUMBER -->
+
+                    <div class="form-group">
+
+                        <label for="customerPhone">
+                            Phone Number
+                        </label>
+
+                        <input type="tel" id="customerPhone" name="customerPhone" placeholder="03XXXXXXXXX"
+                            pattern="03[0-9]{9}" autocomplete="tel" required>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="customerEmail">
+                            Email Address
+                        </label>
+
+                        <input type="email" id="customerEmail" name="customerEmail"
+                            placeholder="Enter your email address" autocomplete="email" required>
+
+                    </div>
+
+
+                    <!-- CITY -->
+
+                    <div class="form-group">
+
+                        <label for="customerCity">
+                            City
+                        </label>
+
+                        <input type="text" id="customerCity" name="customerCity" placeholder="Enter your city"
+                            autocomplete="address-level2" required>
+
+                    </div>
+
+
+                    <!-- DELIVERY ADDRESS -->
+
+                    <div class="form-group">
+
+                        <label for="customerAddress">
+                            Complete Delivery Address
+                        </label>
+
+                        <textarea id="customerAddress" name="customerAddress"
+                            placeholder="House number, street, area..." rows="4" minlength="10"
+                            autocomplete="street-address" required></textarea>
+
+                    </div>
+
+
+                    <!-- QUANTITY -->
+
+                    <div class="form-group">
+
+                        <label for="orderQuantity">
+                            Quantity
+                        </label>
+
+                        <select id="orderQuantity" name="quantity">
+
+                            <option value="1">1 Bottle</option>
+                            <option value="2">2 Bottles</option>
+                            <option value="3">3 Bottles</option>
+                            <option value="4">4 Bottles</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- TOTAL AMOUNT -->
+
+                    <div class="order-total">
+
+                        <span>Total Amount</span>
+
+                        <strong id="orderTotal">Rs. 0</strong>
+
+                    </div>
+
+
+                    <!-- PLACE ORDER BUTTON -->
+
+                    <button type="submit" class="place-order-btn" disabled>
+
+                        Place Order
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+
+                    <!-- SECURITY MESSAGE -->
+
+                    <p class="secure-message">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        Your information is processed for order delivery.
+
+                    </p>
+
+
+                    <!-- FORM MESSAGE -->
+
+                    <p class="form-message" id="formMessage" role="status"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- SOCIAL ORDER -->
+
+        <section class="order-social">
+
+            <h2>Order With Social Media</h2>
+
+            <p>
+                Connect with EVORIN through your preferred platform.
+            </p>
+
+            <div class="social-icons">
+
+                <a href="#" id="whatsappOrder" target="_blank" aria-label="WhatsApp" class="whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+
+                <a href="https://ig.me/m/YOUR_INSTAGRAM_USERNAME" target="_blank" aria-label="Instagram"
+                    class="instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://m.me/YOUR_FACEBOOK_PAGE_USERNAME" target="_blank" aria-label="Facebook"
+                    class="facebook">
+                    <i class="fa-brands fa-facebook-messenger"></i>
+                </a>
+
+                <a href="mailto:YOUR_EMAIL@example.com?subject=EVORIN%20Order%20Enquiry" aria-label="Email"
+                    class="email">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="order-footer">
+
+        <a href="/#home">
+
+            <img src="/images/Logo.png" alt="EVORIN Logo">
+
+        </a>
+
+        <p>EVOLUTION IN LIFESTYLE.</p>
+
+        <span>© 2026 EVORIN. All Rights Reserved.</span>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="/js/order.js"></script>
+
+</body>
+
+</html>
