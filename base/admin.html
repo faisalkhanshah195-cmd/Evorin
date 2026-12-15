@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+
+    <title>EVORIN | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        button,
+        select {
+            font: inherit;
+        }
+
+        .navbar {
+            min-height: 75px;
+            padding: 18px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #292929;
+            background: #101010;
+        }
+
+        .brand {
+            color: #fff;
+            font-size: 25px;
+            letter-spacing: 5px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            display: block;
+            color: #999;
+            font-size: 9px;
+            letter-spacing: 3px;
+            margin-top: 5px;
+        }
+
+        .back-link {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .dashboard {
+            width: min(1400px, 92%);
+            margin: 45px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading p {
+            color: #999;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .page-heading h1 {
+            font-size: clamp(28px, 5vw, 40px);
+            font-weight: 500;
+        }
+
+        .page-heading h1 span {
+            color: #aaa;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 10px;
+            padding: 23px;
+        }
+
+        .stat-card p {
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h2 {
+            font-size: 27px;
+            font-weight: 500;
+        }
+
+        .stat-card i {
+            color: #aaa;
+            margin-right: 8px;
+        }
+
+        .orders-panel {
+            background: #101010;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #292929;
+        }
+
+        .panel-header h2 {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .panel-header p {
+            color: #888;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .refresh-btn {
+            background: transparent;
+            color: #eee;
+            border: 1px solid #555;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .refresh-btn:hover {
+            background: #222;
+        }
+
+        .orders-container {
+            padding: 22px;
+        }
+
+        .order-card {
+            border: 1px solid #303030;
+            background: #151515;
+            border-radius: 9px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #303030;
+        }
+
+        .order-id {
+            font-size: 14px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .order-date {
+            color: #888;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .customer-type {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .registered {
+            color: #a9d5ff;
+            background: #14283b;
+        }
+
+        .guest {
+            color: #e8d19b;
+            background: #342b18;
+        }
+
+        .order-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            padding: 22px 0;
+        }
+
+        .detail-section h3 {
+            color: #aaa;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+
+        .detail-section p {
+            color: #ddd;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-section p strong {
+            color: #fff;
+        }
+
+        .account-details {
+            margin-top: 13px;
+            padding-top: 12px;
+            border-top: 1px solid #303030;
+        }
+
+        .order-items {
+            padding: 18px 0;
+            border-top: 1px solid #303030;
+            border-bottom: 1px solid #303030;
+        }
+
+        .order-items h3 {
+            color: #aaa;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 13px;
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item img {
+            width: 55px;
+            height: 65px;
+            object-fit: cover;
+            background: #222;
+            border-radius: 5px;
+        }
+
+        .item-info p {
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .item-info span {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .order-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding-top: 20px;
+        }
+
+        .order-total p {
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .order-total strong {
+            font-size: 22px;
+        }
+
+        .payment-info {
+            color: #aaa;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .status-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .status-select {
+            background: #080808;
+            border: 1px solid #555;
+            color: white;
+            padding: 11px;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .update-btn {
+            background: #eee;
+            color: #111;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .update-btn:hover {
+            background: #ccc;
+        }
+
+        .update-btn:disabled,
+        .refresh-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 20px;
+            text-align: center;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .message.error {
+            color: #ff8e8e;
+        }
+
+        .message.success {
+            color: #9de0aa;
+        }
+
+        .status-label {
+            color: #ccc;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+
+        .footer {
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 850px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .order-details {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .dashboard {
+                width: 94%;
+                margin: 30px auto;
+            }
+
+            .stats {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card h2 {
+                font-size: 21px;
+            }
+
+            .panel-header,
+            .order-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .order-card {
+                padding: 15px;
+            }
+
+            .status-controls {
+                width: 100%;
+            }
+
+            .status-select {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .update-btn {
+                width: 100%;
+            }
+
+            .navbar {
+                padding: 15px 4%;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+        }
+
+        /* ========================================
+   INVENTORY MANAGEMENT
+======================================== */
+
+        .inventory-panel {
+            background: #101010;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 35px;
+        }
+
+        .inventory-container {
+            padding: 22px;
+            overflow-x: auto;
+        }
+
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        .inventory-table th,
+        .inventory-table td {
+            padding: 16px 12px;
+            text-align: left;
+            border-bottom: 1px solid #292929;
+            font-size: 13px;
+        }
+
+        .inventory-table th {
+            color: #999;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .inventory-product {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .inventory-product img {
+            width: 48px;
+            height: 55px;
+            object-fit: cover;
+            border-radius: 5px;
+            background: #222;
+        }
+
+        .inventory-product strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .inventory-product span {
+            color: #888;
+            font-size: 11px;
+        }
+
+        .stock-input {
+            width: 85px;
+            padding: 10px;
+            background: #080808;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .stock-input:focus {
+            border-color: #ddd;
+        }
+
+        .stock-status {
+            display: inline-block;
+            padding: 7px 10px;
+            border-radius: 4px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .stock-in {
+            color: #a9dfb1;
+            background: #14291a;
+        }
+
+        .stock-low {
+            color: #e8d19b;
+            background: #342b18;
+        }
+
+        .stock-out {
+            color: #ff9999;
+            background: #351919;
+        }
+
+        .stock-removed {
+            color: #ccc;
+            background: #292929;
+        }
+
+        .inventory-actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .inventory-btn {
+            padding: 9px 11px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            background: #171717;
+            color: white;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .inventory-btn:hover {
+            background: #333;
+        }
+
+        .inventory-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .inventory-btn.primary {
+            background: #eee;
+            color: #111;
+            border-color: #eee;
+        }
+
+        .inventory-btn.primary:hover {
+            background: #ccc;
+        }
+
+        .inventory-btn.remove {
+            border-color: #754444;
+            color: #ffaaaa;
+        }
+
+        .inventory-btn.restore {
+            border-color: #446d4c;
+            color: #a9dfb1;
+        }
+
+        .inventory-message {
+            text-align: center;
+            padding: 25px;
+            color: #999;
+        }
+
+        .inventory-message.error {
+            color: #ff9999;
+        }
+
+        .inventory-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        @media (max-width: 550px) {
+            .inventory-container {
+                padding: 12px;
+            }
+
+            .inventory-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="brand">
+            EVORIN
+            <span>ADMINISTRATION</span>
+        </div>
+
+        <a href="/" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Store
+        </a>
+
+    </header>
+
+
+    <main class="dashboard">
+
+        <section class="page-heading">
+
+            <p>EVORIN MANAGEMENT</p>
+
+            <h1>Admin <span>Dashboard</span></h1>
+
+        </section>
+
+
+        <!-- ORDER STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p><i class="fa-solid fa-box"></i> TOTAL ORDERS</p>
+                <h2 id="totalOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p><i class="fa-solid fa-clock"></i> PENDING ORDERS</p>
+                <h2 id="pendingOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p><i class="fa-solid fa-truck"></i> DELIVERED ORDERS</p>
+                <h2 id="deliveredOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p><i class="fa-solid fa-wallet"></i> ORDER REVENUE</p>
+                <h2 id="totalRevenue">Rs. 0</h2>
+            </div>
+
+        </section>
+
+        <!-- INVENTORY MANAGEMENT -->
+
+        <section class="inventory-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Inventory Management</h2>
+                    <p>Manage perfume stock and product availability.</p>
+                </div>
+
+                <button type="button" class="refresh-btn" id="refreshInventory">
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh Stock
+                </button>
+
+            </div>
+
+            <div class="inventory-container" id="inventoryContainer">
+
+                <p class="inventory-message">
+                    Loading inventory...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ORDERS -->
+
+        <section class="orders-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Customer Orders</h2>
+                    <p>Manage registered and guest customer orders.</p>
+                </div>
+
+                <button type="button" class="refresh-btn" id="refreshOrders">
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <div class="orders-container" id="ordersContainer">
+
+                <p class="message">Loading orders...</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+        © 2026 EVORIN. ALL RIGHTS RESERVED.
+    </footer>
+
+
+    <script src="/js/admin.js" defer></script>
+
+</body>
+
+</html>

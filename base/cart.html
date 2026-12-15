@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+
+    <title>Your Shopping Bag | EVORIN</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="/style/cart.css">
+</head>
+
+<body>
+
+    <header class="cart-navbar">
+        <a href="/" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Home
+        </a>
+
+        <a href="/" class="cart-logo">
+            EVORIN
+        </a>
+    </header>
+
+    <main class="cart-container">
+
+        <section class="cart-heading">
+            <p class="eyebrow">EVORIN FRAGRANCES</p>
+            <h1>Your Shopping Bag</h1>
+            <p>Review your selected fragrances before checkout.</p>
+        </section>
+
+        <section class="cart-layout">
+
+            <div class="cart-items-container">
+
+                <div class="cart-items-header">
+                    <h2>Your Items</h2>
+                    <button id="clearCartBtn" type="button">
+                        Clear Cart
+                    </button>
+                </div>
+
+                <div id="cartItems" class="cart-items">
+                    <p class="cart-loading">Loading your cart...</p>
+                </div>
+
+            </div>
+
+            <aside class="cart-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Total Items</span>
+                    <strong id="cartItemCount">0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="cartSubtotal">Rs. 0</strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <strong id="cartTotal">Rs. 0</strong>
+                </div>
+
+                <button id="checkoutBtn" type="button" disabled>
+                    PROCEED TO CHECKOUT
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <p class="cart-note">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Secure checkout with Cash on Delivery.
+                </p>
+
+                <p id="cartMessage" role="status"></p>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <footer class="cart-footer">
+        <p>EVOLUTION IN LIFESTYLE.</p>
+        <span>© 2026 EVORIN. All Rights Reserved.</span>
+    </footer>
+
+    <script src="/js/cart.js"></script>
+
+</body>
+
+</html>

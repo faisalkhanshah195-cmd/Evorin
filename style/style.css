@@ -1,0 +1,2827 @@
+/* ========================================
+   RETURNING HOME - SKIP INTRO
+======================================== */
+/* ========================================
+   RETURNING HOME - SKIP INTRO
+======================================== */
+
+html.skip-loading .loading-screen,
+html.skip-loading .brand-reveal,
+html.skip-loading .feather-logo {
+    display: none !important;
+}
+
+html.skip-loading .home-page {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+html.skip-loading .navbar,
+html.skip-loading .hero-slider,
+html.skip-loading .home-content,
+html.skip-loading .collection-section {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    background: #000;
+    color: #fff;
+    font-family: 'Franklin Gothic Medium',
+        'Arial Narrow', Arial, sans-serif;
+    overflow: hidden;
+}
+
+body.home-loaded {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+
+/* ========================================
+   2. RETURNING HOME - SKIP INTRO
+======================================== */
+
+html.skip-loading body {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+html.skip-loading .loading-screen {
+    display: none !important;
+}
+
+html.skip-loading .home-page {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+}
+
+html.skip-loading .brand-reveal,
+html.skip-loading .feather-logo {
+    display: none !important;
+    animation: none !important;
+}
+
+html.skip-loading .navbar,
+html.skip-loading .hero-slider,
+html.skip-loading .home-content,
+html.skip-loading .collection-section {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+}
+
+html.skip-loading .hero-slide {
+    transition: none !important;
+}
+
+html.skip-loading .hero-slide:first-child {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+
+
+html.skip-loading .hero-slide img {
+    transform: scale(1) !important;
+    transition: none !important;
+}
+
+.product-card::before {
+    animation: rgbRotate 2s linear infinite;
+}
+
+
+
+
+/* ========================================
+   3. LOADING SCREEN
+======================================== */
+
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    background: #000;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 10000;
+}
+
+.container {
+    position: relative;
+
+    width: 350px;
+    height: 350px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    position: relative;
+    z-index: 2;
+
+    width: 250px;
+    height: auto;
+}
+
+.loader-circle {
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border: 2px solid #333;
+    border-top: 2px solid #fff;
+
+    border-radius: 50%;
+
+    animation: rotate-loader 2s linear infinite;
+}
+
+.loading-text {
+    width: 350px;
+
+    margin-top: 15px;
+
+    text-align: center;
+
+    font-size: 12px;
+    letter-spacing: 4px;
+
+    color: #aaa;
+
+    animation: text-fade 0.5s ease-in-out infinite alternate;
+}
+
+
+/* ========================================
+   4. ZOOM PORTAL
+======================================== */
+
+.zoom-portal {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 40px;
+    height: 40px;
+
+    background: #fff;
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%) scale(0);
+
+    opacity: 0;
+    z-index: 3;
+}
+
+.loading-screen.zooming .zoom-portal {
+    animation: zoom-through 2s ease-in forwards;
+}
+
+.loading-screen.zooming .logo {
+    animation: logo-disappear 2s ease-in forwards;
+}
+
+.loading-screen.finished {
+    display: none;
+}
+
+
+/* ========================================
+   5. LOADING ANIMATIONS
+======================================== */
+
+@keyframes rotate-loader {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes text-fade {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes zoom-through {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(60);
+    }
+}
+
+@keyframes logo-disappear {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+
+/* ========================================
+   6. HOME PAGE
+======================================== */
+
+.home-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+
+    padding-top: 100px;
+
+    background: #000;
+    opacity: 0;
+    visibility: hidden;
+    overflow: visible;
+}
+
+.home-page.visible {
+    opacity: 1;
+    visibility: visible;
+
+    transition: opacity 1s ease;
+}
+
+
+/* ========================================
+   7. BRAND REVEAL
+======================================== */
+
+.brand-reveal {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    width: 100%;
+
+    text-align: center;
+
+    transform: translate(-50%, -50%);
+
+    opacity: 0;
+    z-index: 9000;
+
+    pointer-events: none;
+}
+
+.brand-reveal h1 {
+    font-size: 65px;
+    letter-spacing: 12px;
+}
+
+.brand-reveal p {
+    margin-top: 15px;
+
+    font-size: 18px;
+    letter-spacing: 5px;
+
+    color: #aaa;
+}
+
+.home-page.show-brand .brand-reveal {
+    animation: text-appear 1.5s ease forwards;
+}
+
+.home-page.transform-brand .brand-reveal {
+    animation: text-disappear 1s ease forwards;
+}
+
+
+/* ========================================
+   8. FEATHER LOGO
+======================================== */
+
+.feather-logo {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    width: 180px;
+    height: auto;
+
+    transform: translate(-50%, -50%) scale(0.5);
+
+    opacity: 0;
+    z-index: 9500;
+
+    pointer-events: none;
+}
+
+.home-page.transform-brand .feather-logo {
+    animation: feather-appear 0.5s ease forwards;
+}
+
+.home-page.move-feather .feather-logo {
+    animation: feather-move 0.8s ease-in-out forwards;
+}
+
+
+/* ========================================
+   9. BRAND ANIMATIONS
+======================================== */
+
+@keyframes text-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes text-disappear {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes feather-appear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes feather-move {
+    from {
+        top: 50%;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    to {
+        top: 25px;
+        transform: translate(-50%, 0) scale(0.65);
+    }
+}
+
+
+/* ========================================
+   10. NAVBAR
+======================================== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100px;
+    padding: 0 60px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid #222;
+    z-index: 1000;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.8s ease,
+        background 0.5s ease,
+        border-color 0.5s ease;
+
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(12px);
+}
+
+.home-page.show-navbar .navbar {
+    opacity: 1;
+    visibility: visible;
+}
+
+.navbar-logo {
+    width: 120px;
+    height: auto;
+
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar-logo:hover {
+    transform: scale(1.06);
+}
+
+
+/* Navbar links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+
+    gap: 35px;
+}
+
+.nav-links a {
+    position: relative;
+
+    font-size: 13px;
+    letter-spacing: 2px;
+
+    color: #aaa;
+
+    transition: color 0.4s ease;
+}
+
+.nav-links a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -8px;
+
+    width: 0;
+    height: 1px;
+
+    background: #fff;
+
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+/* Navbar icons */
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+
+    gap: 25px;
+}
+
+.nav-icons a {
+    font-size: 20px;
+    color: #aaa;
+
+    transition:
+        color 0.4s ease,
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-icons a:hover {
+    color: #fff;
+    transform: translateY(-4px);
+}
+
+.search-btn,
+.hamburger {
+    background: transparent;
+    border: none;
+
+    color: #aaa;
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.4s ease,
+        transform 0.5s ease;
+}
+
+.search-btn:hover,
+.hamburger:hover {
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.hamburger {
+    display: none;
+}
+
+
+/* ========================================
+   11. SEARCH OVERLAY
+======================================== */
+
+.search-overlay {
+    position: fixed;
+    top: 100px;
+    right: 0;
+
+    width: 100%;
+    max-width: 450px;
+
+    padding: 25px;
+
+    background: #101010;
+    border: 1px solid #333;
+
+    z-index: 2000;
+
+    display: none;
+}
+
+.search-overlay.active {
+    display: block;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+
+    border-bottom: 1px solid #777;
+    padding-bottom: 12px;
+}
+
+.search-box input {
+    flex: 1;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: #fff;
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: #777;
+}
+
+.search-box button {
+    background: transparent;
+    border: none;
+
+    color: #aaa;
+    font-size: 22px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.4s ease,
+        transform 0.4s ease;
+}
+
+.search-box button:hover {
+    color: #fff;
+    transform: rotate(90deg);
+}
+
+.search-results {
+    max-height: 300px;
+    overflow-y: auto;
+
+    margin-top: 15px;
+}
+
+.search-result {
+    padding: 12px;
+
+    color: #ccc;
+    font-size: 13px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    border-bottom: 1px solid #222;
+
+    transition:
+        background 0.4s ease,
+        color 0.4s ease,
+        padding-left 0.4s ease;
+}
+
+.search-result:hover {
+    background: #222;
+    color: #fff;
+    padding-left: 20px;
+}
+
+.no-results {
+    padding: 15px 0;
+
+    color: #888;
+    font-size: 13px;
+}
+
+
+/* ========================================
+   12. HERO SLIDER
+======================================== */
+
+.hero-slider {
+    position: relative;
+
+    width: 100%;
+    height: 83vh;
+    min-height: 420px;
+
+    overflow: hidden;
+
+    background: #080808;
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+.home-page.show-content .hero-slider {
+    opacity: 1;
+    visibility: visible;
+
+    transition: opacity 1s ease;
+}
+
+
+/* Individual slides */
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* Hero images */
+
+.hero-slide img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transform: scale(1);
+
+    transition:
+        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1s ease;
+}
+
+.hero-slide.active img {
+    transform: scale(1.03);
+}
+
+.hero-slide:hover img {
+    transform: scale(1.06);
+    filter: brightness(1.08);
+}
+
+
+/* Dark overlay */
+
+.slide-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(90deg,
+            rgba(0, 0, 0, 0.85),
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.1));
+}
+
+
+/* Slider text */
+
+.slide-content {
+    position: absolute;
+
+    top: 50%;
+    left: 8%;
+
+    transform: translateY(-50%);
+
+    z-index: 2;
+
+    max-width: 550px;
+}
+
+.slide-content p {
+    margin-bottom: 25px;
+
+    font-size: 12px;
+    letter-spacing: 5px;
+
+    color: #bbb;
+}
+
+.slide-content h1 {
+    margin-bottom: 20px;
+
+    font-size: clamp(35px, 5vw, 65px);
+    letter-spacing: 7px;
+}
+
+.slide-content h3 {
+    margin-bottom: 35px;
+
+    font-size: 14px;
+    letter-spacing: 4px;
+
+    color: #ccc;
+}
+
+.slide-content a {
+    display: inline-block;
+
+    padding: 13px 25px;
+
+    border: 1px solid #aaa;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    color: #fff;
+
+    transition:
+        background 0.5s ease,
+        color 0.5s ease,
+        padding 0.5s ease,
+        border-color 0.5s ease;
+}
+
+.slide-content a:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+
+    padding-left: 35px;
+    padding-right: 35px;
+}
+
+
+/* Slider indicators */
+
+.slider-indicators {
+    position: absolute;
+
+    bottom: 25px;
+    left: 8%;
+
+    display: flex;
+    gap: 12px;
+
+    z-index: 3;
+}
+
+.indicator {
+    width: 30px;
+    height: 3px;
+
+    padding: 0;
+    border: none;
+
+    background: #666;
+
+    cursor: pointer;
+
+    transition:
+        background 0.4s ease,
+        width 0.4s ease;
+}
+
+.indicator.active {
+    background: #fff;
+    width: 40px;
+}
+
+/* ========================================
+   HERO SLIDE TEXT ANIMATION
+======================================== */
+
+.slide-content {
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(calc(-50% + 20px));
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.7s ease,
+        visibility 0s linear 0.5s;
+}
+
+.hero-slide.active .slide-content {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(-50%);
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.7s ease,
+        visibility 0s;
+}
+
+
+/* ========================================
+   13. HOME CONTENT
+======================================== */
+
+.home-content {
+    min-height: 60vh;
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+.home-page.show-content .home-content {
+    opacity: 1;
+    visibility: visible;
+
+    transition: opacity 1s ease;
+}
+
+
+/* ========================================
+   14. COLLECTION SECTION
+======================================== */
+
+.collection-section {
+    width: 100%;
+
+    padding: 90px 8%;
+
+    background: #050505;
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+.home-page.show-content .collection-section {
+    opacity: 1;
+    visibility: visible;
+
+    transition: opacity 1s ease;
+}
+
+.collection-heading {
+    text-align: center;
+
+    margin-bottom: 55px;
+}
+
+.collection-heading p {
+    color: #aaa;
+
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+.collection-heading h2 {
+    font-size: 38px;
+    letter-spacing: 5px;
+
+    margin: 15px 0;
+}
+
+.collection-heading span {
+    color: #888;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   15. PRODUCT GRID
+======================================== */
+
+.product-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 35px;
+}
+
+
+/* ========================================
+   16. STATIC RGB PRODUCT BORDER + GLOW
+======================================== */
+
+
+/* ========================================
+   ANIMATED RGB PRODUCT CARD BORDER
+======================================== */
+
+.product-card {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 5px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+
+    border: none;
+    border-radius: 17px;
+
+    background: #090909;
+
+    overflow: hidden;
+    cursor: pointer;
+    color: #fff;
+
+    box-shadow:
+        0 0 12px rgba(90, 154, 154, 0.30),
+        0 0 22px rgba(91, 60, 91, 0.25),
+        0 0 35px rgba(179, 175, 102, 0.15),
+        0 12px 30px rgba(0, 0, 0, 0.7);
+
+    transition:
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.6s ease;
+}
+
+/* RGB ANIMATION LAYER */
+.product-card::before {
+    content: "";
+
+    position: absolute;
+    inset: -50%;
+
+    z-index: 0;
+    pointer-events: none;
+
+    background: conic-gradient(#4f4dc7,
+            #a6a24b,
+            #385138,
+            #3a5959,
+            #5050b0,
+            #5b3c5b,
+            #5f3434);
+
+    animation: rgbRotate 2s linear infinite;
+}
+
+/* ROTATE RGB COLORS ONLY */
+@keyframes rgbRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* HOVER EFFECT */
+.product-card:hover {
+    transform: translateY(-7px) scale(1.015);
+
+    box-shadow:
+        0 0 18px rgba(90, 154, 154, 0.45),
+        0 0 30px rgba(91, 60, 91, 0.35),
+        0 0 45px rgba(179, 175, 102, 0.25),
+        0 18px 40px rgba(0, 0, 0, 0.8);
+}
+
+
+
+/* ========================================
+   17. PRODUCT CARD CONTENT
+======================================== */
+
+.product-card-inner {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    background: #090909;
+
+    border-radius: 13px;
+
+    min-height: 350px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-card-inner img {
+    width: 100%;
+    height: 230px;
+
+    object-fit: contain;
+
+    margin-bottom: 15px;
+
+    transition:
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.8s ease;
+}
+
+.product-card:hover .product-card-inner img {
+    transform: scale(1.09);
+    filter: brightness(1.12);
+}
+
+.product-card-inner h3 {
+    font-size: 21px;
+    letter-spacing: 3px;
+
+    margin-bottom: 8px;
+
+    transition: letter-spacing 0.5s ease;
+}
+
+.product-card:hover .product-card-inner h3 {
+    letter-spacing: 4px;
+}
+
+.product-card-inner p {
+    font-size: 11px;
+
+    color: #999;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.product-card-inner span {
+    color: #ddd;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* ========================================
+   18. PRODUCT DETAILS MODAL
+======================================== */
+
+.product-modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    background: rgba(0, 0, 0, 0.92);
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.product-modal.active {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 850px;
+
+    min-height: 420px;
+
+    background: #101010;
+
+    border: 1px solid #555;
+    border-radius: 15px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    padding: 35px;
+
+    gap: 30px;
+
+    animation: modalAppear 0.4s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-close {
+    position: absolute;
+
+    top: 12px;
+    right: 18px;
+
+    background: transparent;
+    border: none;
+
+    color: white;
+
+    font-size: 32px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.4s ease,
+        color 0.4s ease;
+}
+
+.modal-close:hover {
+    color: #aaa;
+    transform: rotate(90deg);
+}
+
+.modal-image img {
+    width: 100%;
+    height: 350px;
+
+    object-fit: contain;
+
+    transition: transform 0.7s ease;
+}
+
+.modal-image img:hover {
+    transform: scale(1.04);
+}
+
+.modal-details>p:first-child {
+    color: #aaa;
+
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.modal-details h2 {
+    font-size: 32px;
+    letter-spacing: 3px;
+
+    margin: 15px 0;
+}
+
+.modal-details h4 {
+    color: #aaa;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    margin: 25px 0 10px;
+}
+
+.modal-details p {
+    color: #bbb;
+    line-height: 1.7;
+}
+
+.modal-details h3 {
+    margin-top: 25px;
+
+    font-size: 22px;
+    color: #ddd;
+}
+
+
+/* ORDER BUTTON */
+
+.order-now-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 25px;
+    padding: 14px 25px;
+
+    background: transparent;
+
+    border: 1px solid #aaa;
+
+    color: #fff;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.5s ease,
+        color 0.5s ease,
+        transform 0.5s ease,
+        border-color 0.5s ease;
+}
+
+.order-now-btn:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+
+    transform: translateY(-4px);
+}
+
+
+/* ========================================
+   19. ABOUT EVORIN
+======================================== */
+
+.about-section {
+    width: 100%;
+    min-height: 650px;
+
+    padding: 100px 8%;
+
+    background: #080808;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 70px;
+}
+
+
+/* About text */
+
+.about-content {
+    max-width: 550px;
+}
+
+.about-label {
+    color: #999;
+
+    font-size: 12px;
+    letter-spacing: 6px;
+
+    margin-bottom: 30px;
+}
+
+.about-content h2 {
+    font-size: clamp(30px, 4vw, 48px);
+
+    line-height: 1.3;
+    letter-spacing: 3px;
+
+    margin-bottom: 30px;
+}
+
+.about-content h2 span {
+    display: block;
+    color: #999;
+}
+
+.about-content p {
+    color: #aaa;
+
+    font-size: 14px;
+    line-height: 2;
+
+    margin-bottom: 20px;
+}
+
+
+/* About button */
+
+.about-button {
+    display: inline-block;
+
+    margin-top: 20px;
+    padding: 15px 25px;
+
+    border: 1px solid #777;
+
+    color: #fff;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    transition:
+        background 0.5s ease,
+        color 0.5s ease,
+        transform 0.5s ease,
+        border-color 0.5s ease;
+}
+
+.about-button:hover {
+    background: #fff;
+    color: #000;
+
+    border-color: #fff;
+
+    transform: translateY(-4px);
+}
+
+
+/* About image */
+
+.about-image {
+    position: relative;
+
+    width: 100%;
+    height: 480px;
+
+    overflow: hidden;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    filter: brightness(0.75);
+
+    transition:
+        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1s ease;
+}
+
+.about-image:hover img {
+    transform: scale(1.08);
+    filter: brightness(0.95);
+}
+
+
+/* Image caption */
+
+.image-caption {
+    position: absolute;
+
+    bottom: 30px;
+    left: 30px;
+}
+
+.image-caption span {
+    font-size: 28px;
+    letter-spacing: 7px;
+}
+
+.image-caption p {
+    margin-top: 8px;
+
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    color: #ccc;
+}
+
+
+/* ========================================
+   20. CONTACT SECTION
+======================================== */
+
+.contact-section {
+    width: 100%;
+
+    padding: 90px 8% 0;
+
+    background: #050505;
+}
+
+.contact-heading {
+    text-align: center;
+
+    margin-bottom: 60px;
+}
+
+.contact-heading p {
+    color: #999;
+
+    font-size: 12px;
+    letter-spacing: 5px;
+
+    margin-bottom: 15px;
+}
+
+.contact-heading h2 {
+    font-size: clamp(25px, 4vw, 38px);
+
+    letter-spacing: 5px;
+
+    margin-bottom: 15px;
+}
+
+.contact-heading span {
+    color: #888;
+    font-size: 14px;
+}
+
+.contact-container {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.contact-card {
+    min-width: 0;
+
+    padding: 35px 20px;
+
+    background: #0c0c0c;
+
+    border: 1px solid #252525;
+
+    text-align: center;
+
+    transition:
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.5s ease,
+        background 0.5s ease,
+        box-shadow 0.5s ease;
+}
+
+.contact-card:hover {
+    border-color: #999;
+    background: #111;
+
+    transform: translateY(-10px);
+
+    box-shadow: 0 15px 35px rgba(255, 255, 255, 0.05);
+}
+
+.contact-card i {
+    font-size: 30px;
+
+    color: #ccc;
+
+    margin-bottom: 20px;
+
+    transition:
+        transform 0.6s ease,
+        color 0.5s ease;
+}
+
+
+.contact-card:hover i {
+    transform: translateY(-5px) scale(1.1);
+    color: #fff;
+}
+
+.contact-card h3 {
+    font-size: 14px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+.contact-card p {
+    color: #888;
+
+    font-size: 12px;
+    line-height: 1.8;
+
+    margin-bottom: 15px;
+}
+
+.contact-card a {
+    color: #ccc;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    transition: color 0.4s ease;
+}
+
+.contact-card a:hover {
+    color: #fff;
+}
+
+
+/* ========================================
+   21. CONTACT FOOTER
+======================================== */
+
+.contact-footer {
+    margin-top: 90px;
+
+    padding: 45px 0 25px;
+
+    border-top: 1px solid #222;
+
+    text-align: center;
+}
+
+.contact-footer h2 {
+    font-size: 30px;
+    letter-spacing: 9px;
+
+    transition: letter-spacing 0.6s ease;
+}
+
+.contact-footer h2:hover {
+    letter-spacing: 12px;
+}
+
+.contact-footer>p {
+    margin-top: 12px;
+
+    color: #999;
+
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.contact-footer .copyright {
+    margin-top: 35px;
+    padding-top: 20px;
+
+    border-top: 1px solid #222;
+
+    color: #666;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* ========================================
+   22. HORIZONTAL RULE
+======================================== */
+
+hr {
+    border: none;
+    border-top: 1px solid #222;
+}
+
+
+/* ========================================
+   23. TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding: 0 25px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .nav-icons {
+        gap: 15px;
+    }
+
+    .about-section {
+        gap: 35px;
+    }
+
+    .contact-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ========================================
+   24. MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 650px) {
+
+    /* Loading screen */
+
+    .container {
+        width: 280px;
+        height: 280px;
+    }
+
+    .loader-circle {
+        width: 280px;
+        height: 280px;
+    }
+
+    .logo {
+        width: 200px;
+    }
+
+    .loading-text {
+        width: 280px;
+
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+
+    /* Brand animation */
+
+    .brand-reveal h1 {
+        font-size: 40px;
+        letter-spacing: 7px;
+    }
+
+    .brand-reveal p {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    .feather-logo {
+        width: 130px;
+    }
+
+
+    /* Navbar */
+
+    .navbar {
+        height: 80px;
+        padding: 0 20px;
+    }
+
+    .navbar-logo {
+        width: 90px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-icons {
+        gap: 15px;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+
+    /* Mobile navigation */
+
+    .nav-links.active {
+        position: absolute;
+
+        top: 80px;
+        left: 0;
+
+        width: 100%;
+
+        padding: 25px 20px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        gap: 25px;
+
+        background: #080808;
+
+        border-bottom: 1px solid #333;
+    }
+
+    .nav-links.active a {
+        font-size: 13px;
+    }
+
+
+    /* Search */
+
+    .search-overlay {
+        top: 80px;
+
+        width: 100%;
+        max-width: none;
+    }
+
+
+    /* Hero */
+
+    .hero-slider {
+        height: 50vh;
+        min-height: 400px;
+    }
+
+    .slide-content {
+        left: 6%;
+        right: 6%;
+    }
+
+    .slide-content h1 {
+        font-size: 35px;
+        letter-spacing: 4px;
+    }
+
+    .slide-content p {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .slide-content h3 {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .slider-indicators {
+        left: 6%;
+    }
+
+
+    /* Collection */
+
+    .collection-section {
+        padding: 60px 5%;
+    }
+
+    .collection-heading h2 {
+        font-size: 27px;
+        letter-spacing: 4px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 15px;
+    }
+
+    .product-card-inner {
+        min-height: 260px;
+        padding: 12px;
+    }
+
+    .product-card-inner img {
+        height: 150px;
+    }
+
+    .product-card-inner h3 {
+        font-size: 15px;
+    }
+
+    .product-card-inner p {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+
+    /* Product modal */
+
+    .modal-content {
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+
+        padding: 25px;
+
+        max-height: 90vh;
+
+        overflow-y: auto;
+    }
+
+    .modal-image img {
+        height: 200px;
+    }
+
+    .modal-details h2 {
+        font-size: 25px;
+    }
+
+
+    /* About */
+
+    .about-section {
+        grid-template-columns: 1fr;
+
+        padding: 65px 6%;
+
+        gap: 40px;
+    }
+
+    .about-image {
+        height: 350px;
+    }
+
+    .about-content h2 {
+        font-size: 30px;
+    }
+
+
+    /* Contact */
+
+    .contact-section {
+        padding: 65px 6% 0;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .contact-card {
+        padding: 30px 15px;
+    }
+
+    .contact-footer {
+        margin-top: 60px;
+    }
+
+}
+
+
+/* ========================================
+   25. SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 400px) {
+
+    .navbar {
+        padding: 0 12px;
+    }
+
+    .navbar-logo {
+        width: 75px;
+    }
+
+    .nav-icons {
+        gap: 10px;
+    }
+
+    .nav-icons a,
+    .search-btn,
+    .hamburger {
+        font-size: 17px;
+    }
+
+    .slide-content h1 {
+        font-size: 27px;
+        letter-spacing: 2px;
+    }
+
+    .product-grid {
+        gap: 10px;
+    }
+
+    .product-card-inner {
+        padding: 8px;
+    }
+
+    .product-card-inner img {
+        height: 120px;
+    }
+
+    .product-card-inner h3 {
+        font-size: 13px;
+    }
+
+    .product-card-inner p {
+        font-size: 8px;
+    }
+
+}
+
+
+/* ========================================
+   26. TOUCHSCREEN DEVICES
+======================================== */
+
+@media (hover: none) {
+
+    .product-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .product-card:hover .product-card-inner img {
+        transform: none;
+        filter: none;
+    }
+
+    .contact-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .contact-card:hover i {
+        transform: none;
+    }
+
+    .about-image:hover img {
+        transform: none;
+    }
+
+    .hero-slide:hover img {
+        transform: none;
+        filter: none;
+    }
+
+}
+
+
+/* ========================================
+   27. REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* ========================================
+   SOCIAL MEDIA ORIGINAL COLORS
+======================================== */
+
+/* WhatsApp */
+.contact-card .fa-whatsapp {
+    color: #25D366;
+}
+
+/* Instagram Gradient */
+.contact-card .fa-instagram {
+    background: linear-gradient(45deg,
+            #FEDA75,
+            #FA7E1E,
+            #D62976,
+            #962FBF,
+            #4F5BD5);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Facebook */
+.contact-card .fa-facebook-f {
+    color: #1877F2;
+}
+
+/* LinkedIn */
+.contact-card .fa-linkedin-in {
+    color: #0A66C2;
+}
+
+/* Email */
+.contact-card .fa-envelope {
+    color: #EA4335;
+}
+
+/* TikTok */
+.contact-card .fa-tiktok {
+    color: #ffffff;
+}
+
+.user-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-nav button {
+    background: transparent;
+    color: white;
+    border: 1px solid silver;
+    padding: 8px 15px;
+    cursor: pointer;
+    font: inherit;
+    transition: 0.3s ease;
+}
+
+.user-nav button:hover {
+    background: white;
+    color: black;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Guest navigation links */
+
+#guestNav {
+    display: inline-flex;
+    align-items: center;
+    gap: 35px;
+}
+
+/* User navigation */
+
+.user-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Respect hidden attribute */
+
+[hidden] {
+    display: none !important;
+}
+
+#adminNavLink {
+    color: silver;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+#adminNavLink:hover {
+    color: white;
+}
+
+#adminNavLink[hidden] {
+    display: none;
+}
+
+/* PRODUCT STOCK LABEL */
+
+.stock-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 12px;
+    border: 1px solid #777;
+    color: #ccc;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.stock-badge.out-of-stock {
+    color: #ff7777;
+    border-color: #a33;
+}
+
+/* DISABLED ORDER BUTTON */
+
+.order-now-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: transparent;
+    color: #aaa;
+    transform: none;
+}
+
+/* ========================================
+   CART NAVBAR BADGE
+======================================== */
+
+.cart-icon-link {
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -9px;
+    right: -11px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 50px;
+    background: white;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.cart-count[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   ADD TO CART BUTTON
+======================================== */
+
+.add-to-cart-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 15px;
+    background: transparent;
+    border: 1px solid #777;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.add-to-cart-btn:hover:not(:disabled) {
+    background: white;
+    color: black;
+}
+
+.add-to-cart-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   SEO PRODUCT LINKS
+======================================== */
+
+.product-seo-links {
+    margin: 55px auto 20px;
+    text-align: center;
+}
+
+.product-seo-links h3 {
+    color: #aaa;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.product-seo-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px 25px;
+    list-style: none;
+}
+
+.product-seo-links a {
+    color: #aaa;
+    font-size: 12px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.product-seo-links a:hover {
+    color: #fff;
+}
+
+/* ========================================
+   EVORIN - FINAL RESPONSIVE FIXES
+   ADD AT THE VERY BOTTOM OF style/style.css
+======================================== */
+
+/* GLOBAL */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+/* LOADING SCREEN */
+
+@media (max-width: 600px) {
+    .container,
+    .loader-circle {
+        width: min(280px, 75vw);
+        height: min(280px, 75vw);
+    }
+
+    .logo {
+        width: min(200px, 55vw);
+    }
+
+    .loading-text {
+        width: 90%;
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .zoom-portal {
+        max-width: 100vw;
+    }
+}
+
+/* BRAND REVEAL */
+
+@media (max-width: 600px) {
+    .brand-reveal {
+        padding: 0 15px;
+    }
+
+    .brand-reveal h1 {
+        font-size: clamp(30px, 9vw, 45px);
+        letter-spacing: 6px;
+    }
+
+    .brand-reveal p {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .feather-logo {
+        width: min(140px, 40vw);
+    }
+}
+
+/* NAVBAR */
+
+@media (max-width: 900px) {
+    .navbar {
+        padding: 0 25px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .nav-icons {
+        gap: 16px;
+    }
+
+    .navbar-logo {
+        width: 100px;
+    }
+}
+
+/* MOBILE NAVBAR */
+
+@media (max-width: 650px) {
+    .navbar {
+        height: 80px;
+        padding: 0 18px;
+    }
+
+    .navbar-logo {
+        width: 85px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .nav-icons {
+        gap: 15px;
+    }
+
+    .nav-icons a,
+    .search-btn,
+    .hamburger {
+        font-size: 19px;
+    }
+
+    .nav-links.active {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        max-height: calc(100dvh - 80px);
+        overflow-y: auto;
+        padding: 25px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        background: #080808;
+        border-bottom: 1px solid #333;
+    }
+
+    .nav-links.active a {
+        font-size: 13px;
+    }
+
+    #guestNav {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .user-nav {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .search-overlay {
+        top: 80px;
+        right: 0;
+        width: 100%;
+        max-width: none;
+    }
+}
+
+/* HERO SLIDER */
+
+@media (max-width: 650px) {
+    .hero-slider {
+        height: 55vh;
+        height: 55dvh;
+        min-height: 390px;
+        max-height: 650px;
+    }
+
+    .hero-slide img {
+        object-position: center;
+    }
+
+    .slide-content {
+        left: 6%;
+        right: 6%;
+        width: 88%;
+        max-width: none;
+    }
+
+    .slide-content h1 {
+        font-size: clamp(27px, 7vw, 40px);
+        letter-spacing: 3px;
+        line-height: 1.2;
+    }
+
+    .slide-content p {
+        font-size: 10px;
+        letter-spacing: 3px;
+        line-height: 1.6;
+    }
+
+    .slide-content h3 {
+        font-size: 11px;
+        letter-spacing: 2px;
+        line-height: 1.6;
+    }
+
+    .slide-content a {
+        padding: 12px 18px;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .slider-indicators {
+        left: 6%;
+        bottom: 18px;
+    }
+}
+
+/* PRODUCT COLLECTION */
+
+@media (max-width: 650px) {
+    .collection-section {
+        padding: 65px 5%;
+    }
+
+    .collection-heading {
+        margin-bottom: 35px;
+    }
+
+    .collection-heading h2 {
+        font-size: clamp(23px, 6vw, 30px);
+        letter-spacing: 3px;
+    }
+
+    .collection-heading p {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .collection-heading span {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .product-card {
+        min-width: 0;
+        padding: 4px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .product-card-inner {
+        min-height: 250px;
+        padding: 10px;
+        overflow: hidden;
+    }
+
+    .product-card-inner img {
+        height: 145px;
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    .product-card-inner h3 {
+        font-size: 14px;
+        letter-spacing: 2px;
+        overflow-wrap: anywhere;
+    }
+
+    .product-card-inner p {
+        font-size: 9px;
+        letter-spacing: 1px;
+        overflow-wrap: anywhere;
+    }
+
+    .product-card-inner span {
+        font-size: 9px;
+    }
+
+    .add-to-cart-btn {
+        min-height: 42px;
+        padding: 10px 6px;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+}
+
+/* PRODUCT MODAL */
+
+.product-modal {
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+@media (max-width: 650px) {
+    .product-modal {
+        align-items: center;
+        padding: 12px;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-width: 480px;
+        min-height: 0;
+        max-height: 90dvh;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 25px 18px;
+    }
+
+    .modal-image img {
+        height: 190px;
+        max-width: 100%;
+    }
+
+    .modal-details h2 {
+        font-size: 24px;
+        letter-spacing: 2px;
+        overflow-wrap: anywhere;
+    }
+
+    .modal-details p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .modal-details h3 {
+        font-size: 20px;
+    }
+
+    .modal-close {
+        top: 7px;
+        right: 13px;
+        font-size: 28px;
+    }
+
+    .order-now-btn {
+        min-height: 45px;
+        padding: 12px 18px;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+}
+
+/* ABOUT SECTION */
+
+@media (max-width: 800px) {
+    .about-section {
+        grid-template-columns: 1fr;
+        padding: 65px 6%;
+        gap: 35px;
+    }
+
+    .about-content {
+        max-width: none;
+    }
+
+    .about-content h2 {
+        font-size: clamp(27px, 7vw, 38px);
+    }
+
+    .about-content p {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .about-image {
+        height: 350px;
+    }
+}
+
+/* CONTACT SECTION */
+
+@media (max-width: 800px) {
+    .contact-section {
+        padding: 65px 6% 0;
+    }
+
+    .contact-heading {
+        margin-bottom: 35px;
+    }
+
+    .contact-heading h2 {
+        font-size: clamp(24px, 6vw, 32px);
+        letter-spacing: 3px;
+    }
+
+    .contact-heading span {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .contact-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .contact-card {
+        min-width: 0;
+        padding: 25px 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-card a {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+}
+
+@media (max-width: 500px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-footer {
+        margin-top: 60px;
+    }
+
+    .contact-footer h2 {
+        font-size: 23px;
+        letter-spacing: 5px;
+    }
+
+    .contact-footer h2:hover {
+        letter-spacing: 5px;
+    }
+
+    .contact-footer > p {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 400px) {
+    .navbar {
+        padding: 0 12px;
+    }
+
+    .navbar-logo {
+        width: 72px;
+    }
+
+    .nav-icons {
+        gap: 10px;
+    }
+
+    .nav-icons a,
+    .search-btn,
+    .hamburger {
+        font-size: 17px;
+    }
+
+    .hero-slider {
+        min-height: 360px;
+    }
+
+    .slide-content h1 {
+        font-size: 27px;
+        letter-spacing: 2px;
+    }
+
+    .slide-content p {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .product-grid {
+        gap: 10px;
+    }
+
+    .product-card-inner {
+        min-height: 225px;
+        padding: 8px;
+    }
+
+    .product-card-inner img {
+        height: 120px;
+    }
+
+    .product-card-inner h3 {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .product-card-inner p {
+        font-size: 8px;
+    }
+
+    .product-card-inner span {
+        font-size: 8px;
+    }
+
+    .add-to-cart-btn {
+        font-size: 9px;
+        padding: 10px 4px;
+    }
+
+    .about-image {
+        height: 270px;
+    }
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 340px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card-inner {
+        min-height: 280px;
+    }
+
+    .product-card-inner img {
+        height: 170px;
+    }
+
+    .product-card-inner h3 {
+        font-size: 15px;
+    }
+}
+
+/* TOUCHSCREEN DEVICES */
+
+@media (hover: none) {
+    .contact-card:hover {
+        transform: none;
+    }
+
+    .contact-card:hover i {
+        transform: none;
+    }
+
+    .about-image:hover img {
+        transform: none;
+    }
+
+    .hero-slide:hover img {
+        filter: none;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

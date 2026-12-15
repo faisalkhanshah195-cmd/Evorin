@@ -1,0 +1,444 @@
+/* ========================================
+   EVORIN PRODUCT PAGE
+   FULLY RESPONSIVE
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    background: #050505;
+    color: #f5f5f5;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* NAVBAR */
+
+.product-navbar {
+    width: 100%;
+    min-height: 90px;
+    padding: 20px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 1px solid #242424;
+    background: #050505;
+}
+
+.brand {
+    color: #f5f5f5;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.brand span {
+    display: block;
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 6px;
+}
+
+.product-navbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.product-navbar nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.product-navbar nav a:hover {
+    color: #fff;
+}
+
+/* MAIN */
+
+.product-page {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 45px 35px 100px;
+}
+
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 45px;
+    line-height: 1.7;
+}
+
+.breadcrumb a {
+    color: #aaa;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    color: #fff;
+}
+
+/* PRODUCT LAYOUT */
+
+.product-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 75px;
+}
+
+.product-image-container {
+    width: 100%;
+    min-width: 0;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0c0c0c;
+    border: 1px solid #252525;
+    padding: 35px;
+    overflow: hidden;
+}
+
+.product-image {
+    display: block;
+    width: 100%;
+    max-width: 430px;
+    max-height: 550px;
+    object-fit: contain;
+}
+
+/* PRODUCT INFORMATION */
+
+.product-information {
+    min-width: 0;
+}
+
+.eyebrow {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.product-information h1 {
+    font-size: clamp(32px, 5vw, 55px);
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.product-description {
+    color: #b5b5b5;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+    overflow-wrap: anywhere;
+}
+
+.product-notes {
+    border-top: 1px solid #292929;
+    border-bottom: 1px solid #292929;
+    padding: 25px 0;
+}
+
+.product-notes h2 {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.product-notes ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+}
+
+.product-notes li {
+    border: 1px solid #383838;
+    padding: 9px 13px;
+    color: #bbb;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.product-price {
+    margin-top: 30px;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+}
+
+.product-stock {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* BUTTON */
+
+.buy-button {
+    width: 100%;
+    max-width: 350px;
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 22px;
+    margin-top: 30px;
+    background: #eee;
+    color: #050505;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.buy-button:hover {
+    background: #aaa;
+}
+
+.buy-button span {
+    font-size: 22px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #aaa;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.back-link:hover {
+    color: white;
+}
+
+/* FOOTER */
+
+.product-footer {
+    text-align: center;
+    border-top: 1px solid #252525;
+    padding: 45px 20px;
+}
+
+.product-footer h2 {
+    font-size: 25px;
+    letter-spacing: 7px;
+}
+
+.product-footer p {
+    margin-top: 12px;
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* LARGE TABLETS */
+
+@media (max-width: 1000px) {
+    .product-navbar {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .product-layout {
+        gap: 40px;
+    }
+
+    .product-image-container {
+        min-height: 400px;
+        padding: 25px;
+    }
+
+    .product-image {
+        max-height: 450px;
+    }
+}
+
+/* TABLETS */
+
+@media (max-width: 800px) {
+    .product-navbar {
+        min-height: 80px;
+    }
+
+    .product-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .product-image-container {
+        min-height: 380px;
+    }
+
+    .product-image {
+        max-height: 400px;
+    }
+
+    .product-information {
+        padding: 0 5px;
+    }
+
+    .product-page {
+        padding-bottom: 75px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .product-navbar {
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+
+    .product-navbar nav {
+        width: 100%;
+        gap: 15px 22px;
+    }
+
+    .product-navbar nav a {
+        font-size: 11px;
+    }
+
+    .product-page {
+        padding: 30px 5% 65px;
+    }
+
+    .breadcrumb {
+        margin-bottom: 28px;
+        font-size: 11px;
+    }
+
+    .product-image-container {
+        min-height: 300px;
+        padding: 20px;
+    }
+
+    .product-image {
+        max-height: 320px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .product-information h1 {
+        font-size: clamp(28px, 8vw, 38px);
+        letter-spacing: 2px;
+        margin-bottom: 18px;
+    }
+
+    .product-description {
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+    .product-notes {
+        padding: 20px 0;
+    }
+
+    .product-price {
+        font-size: 24px;
+    }
+
+    .buy-button {
+        max-width: none;
+        min-height: 52px;
+    }
+
+    .product-footer h2 {
+        font-size: 21px;
+        letter-spacing: 5px;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+    .product-navbar nav {
+        gap: 12px 15px;
+    }
+
+    .product-navbar nav a {
+        font-size: 10px;
+    }
+
+    .product-image-container {
+        min-height: 250px;
+        padding: 15px;
+    }
+
+    .product-image {
+        max-height: 270px;
+    }
+
+    .product-information h1 {
+        font-size: 28px;
+    }
+
+    .product-notes li {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .buy-button {
+        padding: 0 15px;
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

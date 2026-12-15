@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ========================================
+         BASIC SEO AND DOCUMENT SETTINGS
+    ========================================= -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="dark">
+
+    <title>EVORIN | Luxury Perfumes in Pakistan</title>
+
+    <meta name="description"
+        content="Discover EVORIN fragrances in Pakistan. Explore a distinctive collection of perfumes and find a fragrance that defines your presence.">
+
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+
+    <meta name="author" content="EVORIN">
+    <meta name="application-name" content="EVORIN">
+
+    <!-- ========================================
+         SOCIAL MEDIA SHARING - OPEN GRAPH
+    ========================================= -->
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="EVORIN">
+    <meta property="og:title" content="EVORIN | Luxury Perfumes in Pakistan">
+    <meta property="og:description"
+        content="Discover distinctive fragrances with EVORIN. Explore our collection and define your presence.">
+    <meta property="og:locale" content="en_PK">
+
+    <!-- ========================================
+         TWITTER / X SHARING
+    ========================================= -->
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="EVORIN | Luxury Perfumes in Pakistan">
+    <meta name="twitter:description" content="Discover distinctive fragrances with EVORIN. Define your presence.">
+
+    <!-- ========================================
+         PERFORMANCE AND FONTS
+    ========================================= -->
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- ========================================
+         INTRO STATUS
+    ========================================= -->
+
+    <script>
+        (function () {
+            try {
+                if (sessionStorage.getItem("evorinIntroPlayed") === "true") {
+                    document.documentElement.classList.add("skip-loading");
+                }
+            } catch (error) {
+                // Continue normally if sessionStorage is unavailable.
+            }
+        })();
+    </script>
+
+    <!-- ========================================
+         CRITICAL CSS
+    ========================================= -->
+
+    <style>
+        html.skip-loading .loading-screen {
+            display: none !important;
+        }
+
+        html.skip-loading .home-page {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        html.skip-loading body {
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+    </style>
+
+    <!-- ========================================
+         MAIN CSS
+    ========================================= -->
+
+    <link rel="stylesheet" href="/style/style.css">
+
+</head>
+
+<body>
+
+    <!-- ========================================
+         LOADING SCREEN
+    ========================================= -->
+
+    <section class="loading-screen" aria-label="EVORIN introduction">
+
+        <div class="container">
+
+            <div class="loader-circle"></div>
+
+            <img src="/images/Logo.png" alt="EVORIN logo" class="logo" width="250" height="250">
+
+            <div class="zoom-portal"></div>
+
+        </div>
+
+        <p class="loading-text">A NEW ESSENCE AWAITS</p>
+
+    </section>
+
+
+    <!-- ========================================
+         HOMEPAGE
+    ========================================= -->
+
+    <section class="home-page">
+
+        <!-- BRAND REVEAL -->
+
+        <div class="brand-reveal">
+
+            <h1>EVORIN</h1>
+
+            <p>Evolution In Lifestyle</p>
+
+        </div>
+
+
+        <!-- FEATHER LOGO -->
+
+        <img src="/images/feather.png" alt="EVORIN feather symbol" class="feather-logo" width="200" height="200">
+
+
+        <!-- ========================================
+             NAVIGATION
+        ========================================= -->
+
+        <header class="navbar">
+
+            <a href="#home" aria-label="EVORIN homepage">
+
+                <img src="/images/Logo.png" alt="EVORIN" class="navbar-logo" width="120" height="80">
+
+            </a>
+
+
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+
+                <a href="#home">Home</a>
+
+                <a href="#menu">Fragrances</a>
+
+                <a href="/order.html">Place Order</a>
+
+                <a href="#about">About</a>
+
+                <a href="#contact">Contact</a>
+
+
+                <!-- GUEST LINKS -->
+
+                <span id="guestNav">
+
+                    <a href="/login.html" class="nav-link">Login</a>
+
+                    <a href="/signup.html" class="nav-link">Sign Up</a>
+
+                </span>
+
+
+                <!-- ADMIN LINK -->
+
+                <a href="/dashboard" id="adminNavLink" hidden>
+                    Admin Dashboard
+                </a>
+
+
+                <!-- LOGGED-IN USER LINKS -->
+
+                <span id="userNav" class="user-nav" hidden>
+
+                    <span id="navUserName"></span>
+
+                    <button type="button" id="logoutBtn">
+                        Logout
+                    </button>
+
+                </span>
+
+            </nav>
+
+
+            <!-- NAVIGATION ICONS -->
+
+            <div class="nav-icons">
+
+                <a href="#menu" aria-label="Explore fragrances">
+
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i>
+
+                </a>
+
+
+                <!-- CART -->
+
+                <a href="/cart.html" class="cart-icon-link" aria-label="Shopping cart">
+
+                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+
+                    <span id="cartCount" class="cart-count" hidden>0</span>
+
+                </a>
+
+
+                <!-- SEARCH BUTTON -->
+
+                <button class="search-btn" id="searchBtn" aria-label="Open search" type="button">
+
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+
+                </button>
+
+
+                <!-- SEARCH OVERLAY -->
+
+                <div class="search-overlay" id="searchOverlay">
+
+                    <div class="search-box">
+
+                        <input type="text" id="searchInput" placeholder="Search your fragrance..." autocomplete="off"
+                            aria-label="Search fragrances">
+
+                        <button id="closeSearch" aria-label="Close search" type="button">
+
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="search-results" id="searchResults"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MOBILE MENU -->
+
+            <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false"
+                type="button">
+
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+
+            </button>
+
+        </header>
+
+
+        <!-- ========================================
+             HERO SLIDER
+        ========================================= -->
+
+        <section class="hero-slider" id="home" aria-label="Featured fragrances">
+
+
+            <!-- HERO SLIDE 1 -->
+
+            <div class="hero-slide active">
+
+                <img src="/images/bottle1.png" alt="Aventus Creed fragrance bottle" fetchpriority="high"
+                    decoding="async">
+
+                <div class="slide-overlay"></div>
+
+                <div class="slide-content">
+
+                    <p>EVORIN PREMIUM COLLECTION</p>
+
+                    <h1>AVENTUS CREED</h1>
+
+                    <h3>DEFINE YOUR PRESENCE.</h3>
+
+                    <a href="#menu">EXPLORE COLLECTION</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO SLIDE 2 -->
+
+            <div class="hero-slide">
+
+                <img src="/images/bottle2.png" alt="Bleu de Chanel fragrance bottle" loading="lazy" decoding="async">
+
+                <div class="slide-overlay"></div>
+
+                <div class="slide-content">
+
+                    <p>EVORIN PREMIUM COLLECTION</p>
+
+                    <h1>BLEU DE CHANEL</h1>
+
+                    <h3>ELEGANCE IN EVERY DROP.</h3>
+
+                    <a href="#menu">EXPLORE COLLECTION</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO SLIDE 3 -->
+
+            <div class="hero-slide">
+
+                <img src="/images/bottle3.png" alt="Rose Bloom fragrance bottle" loading="lazy" decoding="async">
+
+                <div class="slide-overlay"></div>
+
+                <div class="slide-content">
+
+                    <p>EVORIN PREMIUM COLLECTION</p>
+
+                    <h1>ROSE BLOOM</h1>
+
+                    <h3>MAKE EVERY MOMENT COUNT.</h3>
+
+                    <a href="#menu">EXPLORE COLLECTION</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SLIDER INDICATORS -->
+
+            <div class="slider-indicators">
+
+                <button class="indicator active" data-slide="0" aria-label="Show slide 1" type="button"></button>
+
+                <button class="indicator" data-slide="1" aria-label="Show slide 2" type="button"></button>
+
+                <button class="indicator" data-slide="2" aria-label="Show slide 3" type="button"></button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             MAIN CONTENT
+        ========================================= -->
+
+        <main class="home-content">
+
+
+            <!-- ========================================
+                 PERFUME COLLECTION
+            ========================================= -->
+
+            <section class="collection-section" id="menu">
+
+                <div class="collection-heading">
+
+                    <p>THE ART OF FRAGRANCE</p>
+
+                    <h2>OUR COLLECTION</h2>
+
+                    <span>Discover your signature scent.</span>
+
+                </div>
+
+
+                <!-- PRODUCT GRID -->
+
+                <div class="product-grid">
+
+
+                    <!-- CREST -->
+
+                    <button class="product-card" type="button" data-slug="crest" data-name="CREST"
+                        data-description="Discover EVORIN CREST, a bold fragrance featuring pineapple, bergamot, blackcurrant and oakmoss for a distinctive scent."
+                        data-notes="Pineapple, Bergamot, Blackcurrant, Oakmoss" data-price="8500"
+                        data-image="/images/crest.png">
+
+                        <div class="product-card-inner">
+
+                            <img src="/images/crest.png" alt="EVORIN CREST perfume bottle" loading="lazy"
+                                decoding="async">
+
+                            <h3>CREST</h3>
+
+                            <p>THE POWER OF PRESENCE</p>
+
+                            <span>VIEW DETAILS</span>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- BLEU -->
+
+                    <button class="product-card" type="button" data-slug="bleu" data-name="BLEU DE CHANEL"
+                        data-description="Explore EVORIN BLEU, a fresh and elegant fragrance featuring citrus, ginger, cedarwood and sandalwood."
+                        data-notes="Citrus, Ginger, Cedarwood, Sandalwood" data-price="7500"
+                        data-image="/images/blue.png">
+
+                        <div class="product-card-inner">
+
+                            <img src="/images/blue.png" alt="EVORIN BLEU perfume bottle" loading="lazy"
+                                decoding="async">
+
+                            <h3>BLEU</h3>
+
+                            <p>THE ESSENCE OF FREEDOM</p>
+
+                            <span>VIEW DETAILS</span>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- SAUVAGE -->
+
+                    <button class="product-card" type="button" data-slug="sauvage" data-name="SAUVAGE"
+                        data-description="Discover EVORIN SAUVAGE, a powerful fragrance featuring bergamot, pepper, lavender and ambroxan."
+                        data-notes="Bergamot, Pepper, Lavender, Ambroxan" data-price="8000"
+                        data-image="/images/suavage.png">
+
+                        <div class="product-card-inner">
+
+                            <img src="/images/suavage.png" alt="EVORIN SAUVAGE perfume bottle" loading="lazy"
+                                decoding="async">
+
+                            <h3>SAUVAGE</h3>
+
+                            <p>THE SPIRIT OF FREEDOM</p>
+
+                            <span>VIEW DETAILS</span>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- NOIR -->
+
+                    <button class="product-card" type="button" data-slug="noir" data-name="NOIR"
+                        data-description="Experience EVORIN NOIR, a deep and refined fragrance featuring vanilla, amber, patchouli and musk."
+                        data-notes="Vanilla, Amber, Patchouli, Musk" data-price="9000" data-image="/images/noir.png">
+
+                        <div class="product-card-inner">
+
+                            <img src="/images/noir.png" alt="EVORIN NOIR perfume bottle" loading="lazy"
+                                decoding="async">
+
+                            <h3>NOIR</h3>
+
+                            <p>THE DEPTH OF ELEGANCE</p>
+
+                            <span>VIEW DETAILS</span>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- ROYAL OUD -->
+
+                    <button class="product-card" type="button" data-slug="royaloud" data-name="ROYAL OUD"
+                        data-description="Explore EVORIN ROYAL OUD, a warm fragrance featuring oud, saffron, rose and sandalwood."
+                        data-notes="Oud, Saffron, Rose, Sandalwood" data-price="10000"
+                        data-image="/images/royaloud.png">
+
+                        <div class="product-card-inner">
+
+                            <img src="/images/royaloud.png" alt="EVORIN ROYAL OUD perfume bottle" loading="lazy"
+                                decoding="async">
+
+                            <h3>ROYAL OUD</h3>
+
+                            <p>THE MARK OF LUXURY</p>
+
+                            <span>VIEW DETAILS</span>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- VELVET -->
+
+                    <button class="product-card" type="button" data-slug="velvet" data-name="VELVET"
+                        data-description="Discover EVORIN VELVET, a smooth fragrance featuring jasmine, rose, vanilla and white musk."
+                        data-notes="Jasmine, Rose, Vanilla, White Musk" data-price="8800"
+                        data-image="/images/velvet.png">
+
+                        <div class="product-card-inner">
+
+                            <img src="/images/velvet.png" alt="EVORIN VELVET perfume bottle" loading="lazy"
+                                decoding="async">
+
+                            <h3>VELVET</h3>
+
+                            <p>THE BEAUTY OF SUBTLETY</p>
+
+                            <span>VIEW DETAILS</span>
+
+                        </div>
+
+                    </button>
+
+                </div>
+
+                <!-- ========================================
+     SEO: INDIVIDUAL PRODUCT PAGE LINKS
+========================================= -->
+
+                <nav class="product-seo-links" aria-label="Explore individual fragrances">
+
+                    <h3>EXPLORE OUR FRAGRANCES</h3>
+
+                    <ul>
+                        <li><a href="/products/crest">EVORIN CREST</a></li>
+                        <li><a href="/products/bleu">EVORIN BLEU</a></li>
+                        <li><a href="/products/sauvage">EVORIN SAUVAGE</a></li>
+                        <li><a href="/products/noir">EVORIN NOIR</a></li>
+                        <li><a href="/products/royaloud">EVORIN ROYAL OUD</a></li>
+                        <li><a href="/products/velvet">EVORIN VELVET</a></li>
+                    </ul>
+
+                </nav>
+
+            </section>
+
+
+            <!-- ========================================
+                 PRODUCT MODAL
+            ========================================= -->
+
+            <div class="product-modal" id="productModal">
+
+                <div class="modal-content">
+
+                    <button class="modal-close" id="modalClose" type="button" aria-label="Close product details">
+
+                        &times;
+
+                    </button>
+
+
+                    <div class="modal-image">
+
+                        <img id="modalImage" src="" alt="Selected EVORIN perfume">
+
+                    </div>
+
+
+                    <div class="modal-details">
+
+                        <p>EVORIN EXCLUSIVE</p>
+
+                        <h2 id="modalName"></h2>
+
+                        <p id="modalDescription"></p>
+
+                        <h4>FRAGRANCE NOTES</h4>
+
+                        <p id="modalNotes"></p>
+
+                        <h3 id="modalPrice"></h3>
+
+
+                        <button class="order-now-btn" id="orderNowBtn" type="button">
+
+                            ORDER NOW
+
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+
+                        </button>
+
+
+                        <button type="button" id="addToCartBtn" class="add-to-cart-btn">
+
+                            ADD TO CART
+
+                            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- ========================================
+                 ABOUT EVORIN
+            ========================================= -->
+
+            <section class="about-section" id="about">
+
+                <div class="about-content">
+
+                    <div class="about-label">OUR STORY</div>
+
+                    <h2>
+                        MORE THAN A FRAGRANCE.
+                        <span>A STATEMENT OF IDENTITY.</span>
+                    </h2>
+
+                    <p>
+                        At EVORIN, fragrance is more than just a scent.
+                        It is an expression of individuality, confidence,
+                        and timeless elegance.
+                    </p>
+
+                    <p>
+                        Every fragrance represents a unique character,
+                        designed to leave a memorable impression wherever
+                        life takes you.
+                    </p>
+
+                    <p>
+                        We believe that your presence should speak before
+                        you do. Discover the essence of sophistication
+                        and define your own identity.
+                    </p>
+
+                    <a href="#menu" class="about-button">
+                        DISCOVER OUR COLLECTION
+                    </a>
+
+                </div>
+
+
+                <div class="about-image">
+
+                    <img src="/images/aboutimg.png" alt="EVORIN fragrance collection and brand presentation"
+                        loading="lazy" decoding="async">
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================
+                 CONTACT EVORIN
+            ========================================= -->
+
+            <section class="contact-section" id="contact">
+
+                <div class="contact-heading">
+
+                    <p>STAY CONNECTED</p>
+
+                    <h2>CONNECT WITH EVORIN</h2>
+
+                    <span>We would love to hear from you.</span>
+
+                </div>
+
+
+                <div class="contact-container">
+
+
+                    <!-- WHATSAPP -->
+
+                    <div class="contact-card">
+
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+
+                        <h3>WHATSAPP</h3>
+
+                        <p>Have a question? Contact us directly.</p>
+
+                        <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer">
+
+                            +92 300 1234567
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- INSTAGRAM -->
+
+                    <div class="contact-card">
+
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+
+                        <h3>INSTAGRAM</h3>
+
+                        <p>Explore our latest fragrances and updates.</p>
+
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+
+                            Follow Us
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- FACEBOOK -->
+
+                    <div class="contact-card">
+
+                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+
+                        <h3>FACEBOOK</h3>
+
+                        <p>Stay updated with the EVORIN community.</p>
+
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+
+                            Visit Page
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- LINKEDIN -->
+
+                    <div class="contact-card">
+
+                        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+
+                        <h3>LINKEDIN</h3>
+
+                        <p>Connect with the EVORIN brand.</p>
+
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+
+                            Connect With Us
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="contact-card">
+
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+
+                        <h3>EMAIL</h3>
+
+                        <p>For business inquiries and support.</p>
+
+                        <a href="mailto:info@evorin.com">
+                            info@evorin.com
+                        </a>
+
+                    </div>
+
+
+                    <!-- TIKTOK -->
+
+                    <div class="contact-card">
+
+                        <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+
+                        <h3>TIKTOK</h3>
+
+                        <p>Discover EVORIN through short videos.</p>
+
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">
+
+                            Follow Us
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================================
+                     FOOTER
+                ========================================= -->
+
+                <footer class="contact-footer">
+
+                    <h2>EVORIN</h2>
+
+                    <p>EVOLUTION IN LIFESTYLE.</p>
+
+                    <p class="copyright">
+                        © 2026 EVORIN. ALL RIGHTS RESERVED.
+                    </p>
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </section>
+
+
+    <!-- ========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script src="/js/index.js" defer></script>
+
+    <script src="/js/navbar.js" defer></script>
+
+</body>
+
+</html>
